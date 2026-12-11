@@ -70,8 +70,15 @@ nav button:hover,.btn:hover{filter:brightness(.97)}
 .slip p{margin:6px 0;font-size:1.1rem}
 .sig{display:flex;justify-content:space-between;margin-top:36px;font-size:.95rem}
 footer{text-align:center;color:var(--dim);font-size:.85rem;padding:10px}
+#gate{position:fixed;inset:0;background:linear-gradient(135deg,#587a8a,#6a9a85);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+#gate .gcard{background:var(--card);border-radius:18px;padding:28px 22px;text-align:center;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#gate h2{margin:0 0 6px;color:var(--b)}
+#gate p{color:var(--dim);font-size:.9rem;margin:0 0 16px}
+.gbtn{display:block;width:100%;font-family:inherit;font-size:1.15rem;font-weight:700;padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}
+.gbtn:hover{background:var(--b);color:#fff;border-color:var(--b)}
+#srvst{font-size:.85rem;font-weight:700}
 @media print{
- body{background:#fff;color:#000;padding:0}nav,.noprint,header .mabrouk{display:none!important}
+ body{background:#fff;color:#000;padding:0}nav,.noprint,header .mabrouk,#gate{display:none!important}
  .sec{display:none!important}
  body.p-dash #dash,body.p-rec #rec,body.p-sch #sch{display:block!important}
  body.p-slip .wrap{display:none}body.p-slip #slip{display:block}
@@ -80,6 +87,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;padding:10px}
 </style>
 </head>
 <body>
+<div id="gate"><div class="gcard"><h2>من أنت؟</h2><p>التطبيق لمستخدمَين فقط — اختر اسمك للمتابعة</p><button class="gbtn" onclick="login('شعبان')">شعبان</button><button class="gbtn" onclick="login('وجدي')">وجدي</button></div></div>
 <div class="wrap">
 <header>
  <div>بسم الله الرحمن الرحيم</div>
@@ -88,6 +96,7 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;padding:10px}
  <p>تحت إشراف: أبو أنس وأبو فريدة · البداية: ديسمبر ٢٠٢٦</p>
  <p>«الله المستعان»</p>
  <div id="saved" class="saved"></div>
+ <div id="uchip" class="saved" style="display:none;cursor:pointer" onclick="logout()" title="تبديل المستخدم">👤 <span id="uname"></span> · تبديل</div>
 </header>
 <nav>
  <button data-t="dash" class="on">لوحة التحكم</button>
@@ -116,7 +125,8 @@ footer{text-align:center;color:var(--dim);font-size:.85rem;padding:10px}
   <p style="color:var(--dim);font-size:.82rem;margin:8px 0 0">المطلوب شهرياً ٥٬٠٠٠ ريال مجتمعَين، وكل إيصال يُخصم تلقائياً من المطلوب شهرياً وسنوياً وكلياً.</p>
  </div>
  <div class="row noprint"><span></span><button class="btn" onclick="pr('rec')">🖨️ طباعة الإيصالات</button></div>
- <div class="card noprint"><h3>🔒 النسخة الاحتياطية</h3><p style="margin:0 0 8px;color:var(--dim);font-size:.85rem">بياناتك تُحفظ تلقائياً على جهازك حتى بعد إغلاق الموبايل وتشغيله. للاحتياط أنشئ نسخة وابعتها لنفسك، وتقدر تلصقها هنا للاسترجاع.</p><textarea id="bkt" rows="3"></textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="bk()">إنشاء ونسخ النسخة</button><button class="btn" onclick="restoreBk()">استرجاع من النسخة</button></div></div>
+ <div class="card noprint"><h3>🔒 النسخة الاحتياطية</h3><p style="margin:0 0 8px;color:var(--dim);font-size:.85rem">بياناتك تُحفظ تلقائياً على جهازك حتى بعد إغلاق الموبايل وتشغيله. للاحتياط أنشئ نسخة وابعتها لنفسك، وتقدر تلصقها هنا للاسترجاع.</p><textarea id="bkt" rows="3"></textarea><div class="row" style="margin-top:8px"><button class="btn" onclick="bk()">إنشاء ونسخ النسخة</button><button class="btn" onclick="restoreBk()">استرجاع من النسخة</button></div>
+  <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><h3 style="border:0;padding:0;margin:0 0 8px">🖥️ نسخ احتياطي على السيرفر المحلي</h3><p style="margin:0 0 8px;color:var(--dim);font-size:.85rem">أدخل عنوان السيرفر المحلي (نفس شبكة الواي فاي) وستُرفع النسخة تلقائياً مع كل حفظ. شغّل <code>server/server.py</code> على الكمبيوتر.</p><input id="srv" type="text" placeholder="http://192.168.1.10:8000" style="direction:ltr;text-align:left"><div class="row" style="margin-top:8px"><button class="btn" onclick="srvSave()">حفظ العنوان</button><button class="btn" onclick="srvPush()">⬆️ رفع للسيرفر</button><button class="btn" onclick="srvPull()">⬇️ استرجاع من السيرفر</button></div><p id="srvst" style="margin:8px 0 0"></p></div></div>
  <div class="grid" id="rk" style="margin-bottom:12px"></div>
  <div class="card"><h3>سجل الإيصالات</h3><div class="tw"><table id="rt"></table></div></div>
 </section>
@@ -137,7 +147,26 @@ let R=[];const KEY='debt26';
 try{R=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){R=[]}
 const idb=(m,v)=>new Promise(res=>{try{const q=indexedDB.open('debt26db',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onerror=()=>res(null);q.onsuccess=()=>{try{const s=q.result.transaction('s',m==='set'?'readwrite':'readonly').objectStore('s');const r=m==='set'?s.put(v,KEY):s.get(KEY);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
 const stamp=()=>{const e=document.getElementById('saved');if(e)e.textContent='✅ البيانات محفوظة على هذا الجهاز · '+R.length+' إيصال'};
-const save=()=>{const s=JSON.stringify(R);try{localStorage.setItem(KEY,s)}catch(e){}idb('set',s);stamp()};
+const save=()=>{const s=JSON.stringify(R);try{localStorage.setItem(KEY,s)}catch(e){}idb('set',s);stamp();srvAuto()};
+const AB=window.AndroidBackup||null;
+const USERS=['شعبان','وجدي'],UKEY='debt26user';
+const getSrv=()=>AB?AB.getServer():(localStorage.getItem('debt26srv')||'');
+const setSrv=v=>{if(AB)AB.setServer(v);try{localStorage.setItem('debt26srv',v)}catch(e){}};
+const normSrv=s=>s.trim().replace(/\/+$/,'');
+function srvAuto(){try{const s=normSrv(getSrv());if(!s)return;const d=JSON.stringify(R);if(AB){AB.push(d)}else if(window.fetch){fetch(s+'/debt26.json',{method:'POST',body:d}).catch(()=>{})}}catch(e){}}
+function srvStatus(t,ok){const e=$('srvst');e.textContent=t;e.style.color=ok?'var(--g)':'var(--r)'}
+function srvSave(){const v=normSrv($('srv').value);if(!/^https?:\/\/.+/.test(v))return srvStatus('⚠️ أدخل عنواناً صحيحاً مثل http://192.168.1.10:8000',false);setSrv(v);srvStatus('✅ تم حفظ العنوان: '+v,true)}
+function srvPush(){const s=normSrv(getSrv());if(!s)return srvStatus('⚠️ احفظ عنوان السيرفر أولاً',false);
+ if(AB){const r=AB.push(JSON.stringify(R));srvStatus(r==='OK'?'✅ تم رفع النسخة للسيرفر':'⚠️ فشل الرفع: '+r,r==='OK');return}
+ if(!window.fetch)return srvStatus('⚠️ غير مدعوم على هذا الجهاز — استخدم النسخة النصية',false);
+ fetch(s+'/debt26.json',{method:'POST',body:JSON.stringify(R)}).then(r=>{if(r.ok)srvStatus('✅ تم رفع النسخة للسيرفر',true);else srvStatus('⚠️ رد السيرفر: '+r.status,false)}).catch(()=>srvStatus('⚠️ تعذر الوصول للسيرفر — تأكد أنه يعمل وأنكما على نفس الشبكة',false))}
+function srvPull(){const s=normSrv(getSrv());if(!s)return srvStatus('⚠️ احفظ عنوان السيرفر أولاً',false);
+ const done=txt=>{try{const a=JSON.parse(txt);if(!Array.isArray(a))throw 0;if(confirm('استبدال البيانات الحالية بنسخة السيرفر ('+a.length+' إيصال)؟')){R=a;save();render();srvStatus('✅ تم الاسترجاع من السيرفر',true)}}catch(e){srvStatus('⚠️ نسخة السيرفر غير صالحة',false)}};
+ if(AB){const t=AB.pull();if(t)done(t);else srvStatus('⚠️ لا توجد نسخة على السيرفر بعد',false);return}
+ if(!window.fetch)return srvStatus('⚠️ غير مدعوم على هذا الجهاز — استخدم النسخة النصية',false);
+ fetch(s+'/debt26.json').then(r=>{if(!r.ok)throw 0;return r.text()}).then(done).catch(()=>srvStatus('⚠️ لا توجد نسخة على السيرفر أو تعذر الوصول',false))}
+function login(name){if(!USERS.includes(name))return;try{localStorage.setItem(UKEY,name)}catch(e){}$('who').value=name;const g=$('gate');g.style.display='none';const c=$('uchip');c.style.display='inline-block';$('uname').textContent=name}
+function logout(){try{localStorage.removeItem(UKEY)}catch(e){}$('gate').style.display='flex'}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 idb('get').then(v=>{if(v&&!R.length){try{R=JSON.parse(v);render()}catch(e){}}});
 const $=id=>document.getElementById(id);
@@ -225,6 +254,8 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t))});
 const t0=today();$('dt').value=t0.getFullYear()+'-'+String(t0.getMonth()+1).padStart(2,'0')+'-'+String(t0.getDate()).padStart(2,'0');
 render();
+$('srv').value=getSrv();
+try{const su=localStorage.getItem(UKEY);if(USERS.includes(su))login(su)}catch(e){}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 </script>
 </body>
